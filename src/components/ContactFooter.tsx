@@ -991,8 +991,8 @@ export function SiteFooter({ activePage }: { activePage?: PageId }) {
         </div>
 
         {/* Giant fading SIDDHANT wordmark */}
-        <div className="pointer-events-none select-none overflow-hidden pt-6 text-center">
-          <p className="font-display text-[17vw] font-bold uppercase leading-[0.84] tracking-[-0.05em] csume-footer-wordmark xl:text-[240px]">
+        <div className="pointer-events-none select-none overflow-hidden pb-1 pt-6 text-center">
+          <p className="font-display text-[14.5vw] font-bold uppercase leading-[0.92] tracking-[-0.05em] csume-footer-wordmark xl:text-[204px]">
             SIDDHANT
           </p>
         </div>

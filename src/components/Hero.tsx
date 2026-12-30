@@ -122,7 +122,7 @@ export function Hero({
           className="csume-hero-item relative z-10 mx-auto mt-8 flex w-full max-w-[440px] items-end justify-center sm:max-w-[500px] lg:pointer-events-none lg:absolute lg:bottom-[calc(-6%+30px)] lg:left-[63%] lg:mx-0 lg:mt-0 lg:h-[96%] lg:w-auto lg:max-w-none lg:-translate-x-1/2"
         >
           <img
-            src="/assets/aistudio/siddhant-hero-Photoroom_4ae89655.png"
+            src="/assets/images/siddhant-hero-.png"
             alt="Siddhant Dadel — Ethical Hacker and Security Expert"
             width={896}
             height={1090}

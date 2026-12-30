@@ -1,0 +1,6 @@
+{
+  "name": "CSume V4 — Adrian Kade Cyber Résumé",
+  "description": "Ethical Hacker & Offensive Security Engineer portfolio — penetration testing, red team operations, malware analysis, threat hunting, cloud security, and incident response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

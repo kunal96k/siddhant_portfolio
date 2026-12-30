@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Major Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://ais-pre-txe6m54ss26bmqfnwoq7dn-3362827001.asia-southeast1.run.app/sitemap.xml

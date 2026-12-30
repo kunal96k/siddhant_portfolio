@@ -1,0 +1,11 @@
+/* TEAM */
+Owner & Subject: Siddhant Dadel
+Role: Ethical Hacker, Security Expert & Director at TechnoKraft Services LLP
+Location: Nashik, Maharashtra, India
+Contact: siddhantdadel10@gmail.com
+LinkedIn: https://www.linkedin.com/in/siddhantdadel
+
+/* SITE */
+Last update: 2026-12-30
+Language: English (en-IN)
+Standards: HTML5, CSS3, TypeScript, React, Schema.org JSON-LD, OpenGraph, Twitter Cards

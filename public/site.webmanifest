@@ -1,0 +1,26 @@
+{
+  "name": "Siddhant Dadel — Cyber Résumé",
+  "short_name": "Siddhant.",
+  "description": "Ethical Hacker, Security Expert & Director at TechnoKraft in Nashik. 7+ years in cybersecurity, AWS/Azure cloud, Linux, analytics & 5,000+ trained.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "en-IN",
+  "categories": ["business", "education", "security", "productivity"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/og-image.jpg",
+      "sizes": "1200x630",
+      "type": "image/jpeg"
+    }
+  ]
+}

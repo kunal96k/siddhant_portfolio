@@ -1,0 +1,473 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-script: "Caveat", cursive;
+  --font-body: "Manrope", sans-serif;
+  --color-lime-acid: #c4f82a;
+  --color-cyan-cyber: #00e5ff;
+  --color-emerald-cyber: #10b981;
+  --color-indigo-cyber: #6366f1;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #000000;
+  --bg-surface: #0a0c0a;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --accent-lime: #c4f82a;
+  --accent-cyan: #00e5ff;
+  --accent-emerald: #10b981;
+  --text-muted: #8b95a5;
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom thin cyber scrollbar (WebKit / Chromium / Safari) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #040704;
+  border-left: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(196, 248, 42, 0.78) 0%,
+    rgba(16, 185, 129, 0.68) 55%,
+    rgba(0, 229, 255, 0.64) 100%
+  );
+  border: 1px solid #040704;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #c4f82a 0%,
+    #10b981 55%,
+    #00e5ff 100%
+  );
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: #c4f82a;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-corner {
+  background: #040704;
+}
+
+/* Even slimmer scroll track inside modals and interactive terminal */
+[role="dialog"] ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+[role="dialog"] ::-webkit-scrollbar-track {
+  background: rgba(5, 8, 5, 0.85);
+  border-left: none;
+}
+
+/* Firefox fallback */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(196, 248, 42, 0.45) #040704;
+  }
+}
+
+.font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.font-script {
+  font-family: "Caveat", cursive;
+}
+
+.font-body {
+  font-family: "Manrope", sans-serif;
+}
+
+/* Marquee animation */
+@keyframes csume-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-csume-marquee {
+  display: flex;
+  width: max-content;
+  animation: csume-marquee 26s linear infinite;
+}
+
+.animate-csume-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing status dot */
+@keyframes csume-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px currentColor;
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 2px currentColor;
+  }
+}
+
+.animate-csume-pulse {
+  animation: csume-pulse 2s ease-in-out infinite;
+}
+
+/* Terminal blinking block cursor — solid while typing, crisp blink while idle */
+@keyframes csume-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.animate-csume-blink {
+  animation: csume-blink 0.92s step-end infinite;
+}
+
+.csume-terminal-font {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  letter-spacing: -0.01em;
+}
+
+.csume-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background-color: #c4f82a;
+  border-radius: 0.5px;
+  animation: csume-blink 1s step-end infinite;
+}
+
+.csume-cursor[data-typing='true'] {
+  animation: none;
+  opacity: 1;
+}
+
+/* Smooth dynamic line-by-line terminal height growth (snappy, zero layout jump) */
+.csume-term-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.csume-term-row[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.csume-term-row-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@keyframes csume-stdout-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.csume-stdout-in {
+  animation: csume-stdout-in 120ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes csume-cmd-exec {
+  0% {
+    background-color: rgba(196, 248, 42, 0.16);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.csume-cmd-exec {
+  animation: csume-cmd-exec 220ms ease-out forwards;
+  border-radius: 3px;
+}
+
+@keyframes csume-granted-flash {
+  0% {
+    opacity: 0.4;
+    transform: translate3d(0, 2px, 0);
+  }
+  35% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    text-shadow: 0 0 18px rgba(0, 229, 255, 0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.35);
+  }
+}
+
+.csume-granted-flash {
+  animation: csume-granted-flash 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes csume-denied-shake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 0, 0); }
+  45% { transform: translate3d(4px, 0, 0); }
+  70% { transform: translate3d(-2px, 0, 0); }
+}
+
+.csume-denied-shake {
+  animation: csume-denied-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes csume-brand-fade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  25%, 78% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.csume-brand-intro {
+  animation: csume-brand-fade 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Authentic hero background: scan-stripes + subtle 1px grid + ambient glows (zero JS cost) */
+.csume-hero-backdrop {
+  background-color: #000000;
+  background-image:
+    radial-gradient(circle at 18% 72%, rgba(196, 248, 42, 0.14), transparent 36%),
+    radial-gradient(circle at 60% 42%, rgba(16, 185, 129, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 32%, rgba(0, 229, 255, 0.06), transparent 34%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.022) 0px,
+      rgba(255, 255, 255, 0.022) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: auto, auto, auto, auto, 64px 64px, 64px 64px;
+}
+
+/* Giant faint outlined hero text matching csume-v4 */
+.csume-portfolio-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(196, 248, 42, 0.1);
+}
+
+/* Giant faint outlined engagement numbers */
+.csume-num-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(196, 248, 42, 0.22);
+}
+
+/* Footer giant gradient wordmark */
+.csume-footer-wordmark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 68%, rgba(0, 0, 0, 0) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft lime glow button */
+.csume-lime-glow {
+  box-shadow: 0 0 28px rgba(196, 248, 42, 0.36);
+}
+
+.csume-lime-glow:hover {
+  box-shadow: 0 0 38px rgba(196, 248, 42, 0.52);
+}
+
+/* Preloader GPU-composited curtain exit (minimal authentic CLI, matches original) */
+.csume-preloader {
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.csume-preloader[data-leaving='true'] {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  pointer-events: none;
+}
+
+.csume-preloader-cli {
+  transition:
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.csume-preloader[data-leaving='true'] .csume-preloader-cli {
+  transform: translate3d(0, -8px, 0) scale(0.985);
+}
+
+/* Hero staggered GPU entrance */
+.csume-hero-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.csume-hero-item[data-ready='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Lightweight compositor-only scroll reveal */
+.csume-reveal {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.csume-reveal[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.csume-reveal-scale {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.992);
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.csume-reveal-scale[data-visible='true'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes csume-toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.csume-toast-progress {
+  transform-origin: left center;
+  animation: csume-toast-progress linear forwards;
+}
+
+/* Chamfered bottom-right corner button silhouette (Twenty-inspired, themed for Cyber Résumé) */
+.csume-chamfer {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%);
+}
+
+.csume-chamfer-inner {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8.5px), calc(100% - 8.5px) 100%, 0 100%);
+}
+
+@keyframes csume-mobile-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.csume-mobile-drawer {
+  animation: csume-mobile-drawer-in 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-csume-marquee,
+  .animate-csume-pulse,
+  .animate-csume-blink,
+  .csume-cursor,
+  .csume-stdout-in,
+  .csume-cmd-exec,
+  .csume-granted-flash,
+  .csume-denied-shake,
+  .csume-brand-intro,
+  .csume-toast-progress,
+  .csume-mobile-drawer {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .csume-term-row {
+    transition: none;
+  }
+
+  .csume-hero-item,
+  .csume-reveal,
+  .csume-reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .csume-preloader,
+  .csume-preloader-cli {
+    transition: none;
+  }
+}

@@ -935,9 +935,9 @@ export function ContactSection({
 
 export function SiteFooter({ activePage }: { activePage?: PageId }) {
   return (
-    <footer className="overflow-hidden border-t border-white/[0.08] bg-black pt-12">
+    <footer className="border-t border-white/[0.08] bg-black py-10">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-6 lg:px-14">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-white/[0.08] pb-10 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
           {/* Brand */}
           <a
             href="#/"
@@ -988,13 +988,6 @@ export function SiteFooter({ activePage }: { activePage?: PageId }) {
               className="h-2 w-2 rounded-full bg-[#10b981] text-[#10b981] animate-csume-pulse"
             />
           </div>
-        </div>
-
-        {/* Giant fading SIDDHANT wordmark */}
-        <div className="pointer-events-none select-none overflow-hidden pb-1 pt-6 text-center">
-          <p className="font-display text-[14.5vw] font-bold uppercase leading-[0.92] tracking-[-0.05em] csume-footer-wordmark xl:text-[204px]">
-            SIDDHANT
-          </p>
         </div>
       </div>
     </footer>

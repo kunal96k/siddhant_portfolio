@@ -316,21 +316,6 @@ body {
   -webkit-text-stroke: 1px rgba(196, 248, 42, 0.22);
 }
 
-/* Footer giant gradient wordmark */
-.csume-footer-wordmark {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.44) 0%,
-    rgba(196, 248, 42, 0.24) 55%,
-    rgba(196, 248, 42, 0.08) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(196, 248, 42, 0.22);
-}
-
 /* Soft lime glow button */
 .csume-lime-glow {
   box-shadow: 0 0 28px rgba(196, 248, 42, 0.36);

@@ -1,4 +1,5 @@
 import { ArrowRight, FileText } from 'lucide-react';
+import heroPortraitImg from '../assets/images/siddhant_hero_enhanced_1798623868354.png';
 import { HERO_STATS, PROFILE } from '../data/siteData';
 import { AnimatedCounter } from './AnimatedCounter';
 import { CyberHeroCanvas } from './CyberHeroCanvas';
@@ -115,29 +116,27 @@ export function Hero({
           </div>
         </div>
 
-        {/* Center: clean Photoroom portrait sized proportionally to hero height with zero overflow & seamless edge feathering */}
+        {/* Center: enhanced cyber-executive portrait with acid-lime & cyan rim lighting blended seamlessly into the obsidian backdrop */}
         <div
           data-ready={ready}
           style={{ transitionDelay: '120ms' }}
-          className="csume-hero-item relative z-10 mx-auto mt-8 flex w-full max-w-[440px] items-end justify-center sm:max-w-[500px] lg:pointer-events-none lg:absolute lg:bottom-[calc(-6%+30px)] lg:left-[63%] lg:mx-0 lg:mt-0 lg:h-[96%] lg:w-auto lg:max-w-none lg:-translate-x-1/2"
+          className="csume-hero-item relative z-10 mx-auto -mt-10 flex w-full max-w-[420px] items-end justify-center sm:-mt-6 sm:max-w-[470px] lg:pointer-events-none lg:absolute lg:bottom-[-4%] lg:left-[62.5%] lg:mx-0 lg:mt-0 lg:h-[108%] lg:w-auto lg:max-w-none lg:-translate-x-1/2"
         >
           <img
-            src="/assets/images/siddhant-hero-.png"
+            src={heroPortraitImg}
             alt="Siddhant Dadel — Ethical Hacker and Security Expert"
             width={896}
-            height={1090}
+            height={1200}
             fetchPriority="high"
             decoding="async"
             referrerPolicy="no-referrer"
             style={{
               WebkitMaskImage:
-                'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%), linear-gradient(to bottom, black 0%, black 58%, transparent 94%)',
-              WebkitMaskComposite: 'source-in',
+                'radial-gradient(ellipse 48% 55% at 50% 45%, black 52%, rgba(0,0,0,0.82) 68%, rgba(0,0,0,0.32) 84%, transparent 97%)',
               maskImage:
-                'linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%), linear-gradient(to bottom, black 0%, black 58%, transparent 94%)',
-              maskComposite: 'intersect',
+                'radial-gradient(ellipse 48% 55% at 50% 45%, black 52%, rgba(0,0,0,0.82) 68%, rgba(0,0,0,0.32) 84%, transparent 97%)',
             }}
-            className="relative z-10 mx-auto h-auto w-full object-contain object-bottom lg:h-full lg:w-auto lg:max-w-none"
+            className="relative z-10 mx-auto h-auto w-full object-contain object-bottom contrast-[1.04] lg:h-full lg:w-auto lg:max-w-none"
           />
         </div>
 
